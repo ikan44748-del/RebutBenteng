@@ -66,8 +66,8 @@ public final class ArenaBuilder {
                 admin.sendMessage(ChatColor.RED + "Gagal menyimpan snapshot. Pembinaan dibatalkan.");
                 return;
             }
-            admin.sendMessage(ChatColor.YELLOW + "Membina Dua Kubu Nusantara & Lembah Tengah...");
-            Blueprint plan = Blueprint.create();
+            admin.sendMessage(ChatColor.YELLOW + "Membina arena Nether lawan Dunia Biasa...");
+            Blueprint plan = Blueprint.create(plugin.getConfig().getBoolean("settings.nether-half", true));
             Map<String, BlockData> cache = new HashMap<>();
             batch(i -> {
                 BlockData data = cache.computeIfAbsent(plan.get(x(i), y(i), z(i)),

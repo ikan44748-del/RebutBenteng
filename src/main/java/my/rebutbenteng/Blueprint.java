@@ -39,7 +39,7 @@ public final class Blueprint {
         return Math.floorMod(a * 31 + b * 17 + a * b, 7) < 2 ? "mossy_stone_bricks" : "stone_bricks";
     }
 
-    public static Blueprint create() {
+    public static Blueprint create(boolean netherHalf) {
         Blueprint b = new Blueprint();
         Arrays.fill(b.cells, "air");
         b.ground();
@@ -55,6 +55,7 @@ public final class Blueprint {
         b.mirror();
         b.outpost();
         b.lobby();
+        if (netherHalf) b.netherHalf();
         b.connect();
         return b;
     }
@@ -248,6 +249,40 @@ public final class Blueprint {
             }
     }
 
+    /** Separuh Merah (barat) bertema Nether. Hanya rupa blok berubah, bentuk kekal sama. */
+    private void netherHalf() {
+        for (int x = 0; x < MID_X; x++)
+            for (int y = MIN_Y; y <= MAX_Y; y++)
+                for (int z = 0; z < WIDTH; z++) set(x, y, z, netherBlock(get(x, y, z)));
+    }
+
+    /** Tiada blok yang mencederakan atau memperlahankan pemain, supaya kedua-dua pihak adil. */
+    public static String netherBlock(String s) {
+        int split = s.indexOf('[');
+        String name = split < 0 ? s : s.substring(0, split);
+        String props = split < 0 ? "" : s.substring(split);
+        String nether = switch (name) {
+            case "stone_bricks" -> "polished_blackstone_bricks";
+            case "mossy_stone_bricks" -> "cracked_polished_blackstone_bricks";
+            case "chiseled_stone_bricks" -> "chiseled_polished_blackstone";
+            case "polished_andesite" -> "polished_blackstone";
+            case "stone_brick_wall" -> "polished_blackstone_brick_wall";
+            case "stone_brick_stairs" -> "polished_blackstone_brick_stairs";
+            case "cobblestone_stairs" -> "blackstone_stairs";
+            case "stripped_dark_oak_log" -> "stripped_crimson_stem";
+            case "spruce_planks", "oak_planks", "dark_oak_planks" -> "crimson_planks";
+            case "spruce_fence", "dark_oak_fence" -> "crimson_fence";
+            case "grass_block" -> "crimson_nylium";
+            case "dirt", "coarse_dirt", "stone" -> "netherrack";
+            case "dirt_path" -> "blackstone";
+            case "gravel" -> "soul_soil";
+            case "hay_block" -> "nether_wart_block";
+            case "lantern" -> "soul_lantern";
+            default -> name;
+        };
+        return nether + props;
+    }
+
     /** Sambungkan pagar dan tembok kerana blok diletak tanpa kemas kini fizik. */
     private void connect() {
         String[] names = {"north", "south", "west", "east"};
@@ -263,7 +298,7 @@ public final class Blueprint {
                     for (int i = 0; i < 4; i++) {
                         String n = source[index(x + dirs[i][0], y, z + dirs[i][1])];
                         boolean join = n.endsWith("_fence") || n.endsWith("_wall") || n.startsWith("barrel")
-                                || n.endsWith("bricks") || n.contains("_log");
+                                || n.endsWith("bricks") || n.contains("_log") || n.contains("_stem");
                         if (props.length() > 0) props.append(',');
                         props.append(names[i]).append('=')
                              .append(fence ? String.valueOf(join) : (join ? "low" : "none"));
