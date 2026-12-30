@@ -1,0 +1,11 @@
+settings:
+  min-players: 2          # 8 untuk wajib 4v4 penuh
+  capture-seconds: 15
+  core-stand-seconds: 3
+  sudden-death-seconds: 360
+  match-limit-seconds: 600
+  respawn-early-seconds: 5
+  respawn-late-seconds: 10
+  respawn-late-after-seconds: 240
+  blocks-per-tick: 1500
+# Bahagian 'arena' diisi automatik oleh /benteng buildmap

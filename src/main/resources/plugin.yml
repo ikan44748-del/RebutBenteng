@@ -1,0 +1,14 @@
+name: RebutBenteng
+version: '1.0.0'
+main: my.rebutbenteng.RebutBentengPlugin
+api-version: '1.20'
+description: Minigame 4v4 Rebut Benteng dengan penjana arena automatik
+commands:
+  benteng:
+    description: Arahan Rebut Benteng
+    usage: /benteng <join|leave|class|menu|buildmap|undomap|setlobby|start|stop>
+    aliases: [rb]
+permissions:
+  rebutbenteng.admin:
+    description: Urus arena dan perlawanan
+    default: op
